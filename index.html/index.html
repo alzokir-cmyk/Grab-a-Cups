@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grab a Cup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <header>
+        <h1>Grab a Cup</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <section id="home">
+        <h2>Welcome to Grab a cup</h2>
+        <p>Your Espresso daily.</p>
+    </section>
+
+
+    <section id="menu">
+        <h2>Our Coffee Menu</h2>
+
+
+        <div class="product">
+            <img src="https://blogstudio.s3.theshoppad.net/coffeeheroau/ec178d83e5f597b162cda1e60cb64194.jpg">
+            <p>Espresso - ₱90</p>
+            <button onclick="addToCart('Espresso', 90)">Add to Cart</button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://www.foodandwine.com/thmb/CCe2JUHfjCQ44L0YTbCu97ukUzA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Partners-Latte-FT-BLOG0523-09569880de524fe487831d95184495cc.jpg">
+            <p>Latte - ₱120</p>
+            <button onclick="addToCart('Latte', 120)">Add to Cart</button>
+        </div>
+
+
+        <div class="product">
+            <img src="https://www.thespruceeats.com/thmb/oUxhx54zsjVWfPlrgedJU0MZ-y0=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/how-to-make-cappuccinos-766116-hero-01-a754d567739b4ee0b209305138ecb996.jpg">
+            <p>Cappuccino - ₱110</p>
+            <button onclick="addToCart('Cappuccino', 110)">Add to Cart</button>
+        </div>
+    </section>
+
+
+    <section id="cart">
+        <h2>Your Cart</h2>
+        <ul id="cartItems"></ul>
+        <h3>Total: ₱<span id="total">0</span></h3>
+        <button onclick="openCheckout()">Checkout</button>
+    </section>
+
+
+    <div id="checkoutModal" style="display:none;">
+        <div class="checkout-box">
+            <h2>Checkout</h2>
+
+
+            <label>Name:</label>
+            <input type="text" id="custName" required>
+
+
+            <label>Email:</label>
+            <input type="email" id="custEmail" required>
+
+
+            <h3>Order Summary</h3>
+            <ul id="orderSummary"></ul>
+
+
+            <h3>Total: ₱<span id="checkoutTotal"></span></h3>
+
+
+            <button onclick="placeOrder()">Place Order</button>
+            <button class="cancel" onclick="closeCheckout()">Cancel</button>
+        </div>
+    </div>
+
+
+    <section id="about">
+        <h2>About Us</h2>
+        <p>Grab-a-Cup was first born in the heart of Batangas City, a dream that started small but was fueled by big ambitions and a love for quality coffee. It was there that we took our first steps into the world of coffee and beverages, supported by family and friends who not only believed in our vision but also generously shared their knowledge, tips, and even well-guarded recipes acquired from years of working in some well-known coffee shops. Their trust and support gave us the foundation to craft a menu with a unique blend of flavors that would set Grab-a-Cup apart from the rest.
+As our brand grew, so did our desire to bring this experience closer to our roots. Lucena City has always held a special place in our hearts not only because it’s where we’re really based, but also because it’s a city that is full of potential. Personally, having been a student at Sacred Heart College, I already had a deep understanding of the student culture, the daily rhythms of campus life, and most importantly, the evolving tastes of young people seeking both comfort and inspiration in the spaces they frequent. That insight became a valuable guide as we searched for the perfect location to establish our second home.
+Eventually, we stumbled upon a charming spot in Lucena that seemed to tick all the right boxes, where our vision fits. We knew immediately it was the right place to bring our vision to life. And so, Grab-a-Cup Lucena branch was born not just as a coffee shop, but as a warm and welcoming space where students, professionals, and locals alike can enjoy high-quality drinks and feel a true sense of community.</p>
+    </section>
+
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p>Visit us: #17 Merchan St., Lucena</p>
+        <p>Phone: 09605208211</p>
+        <p>Email: grabacup00@gmail.com</p>
+
+
+        <form>
+            <label>Name:</label><br>
+            <input type="text" required><br><br>
+
+
+            <label>Email:</label><br>
+            <input type="email" required><br><br>
+
+
+            <label>Message:</label><br>
+            <textarea rows="4" required></textarea><br><br>
+
+
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+
+    <footer>
+        <p>&copy; 2025 Grab a Cup. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+        let cart = [];
+        let total = 0;
+
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            total += price;
+            updateCart();
+        }
+
+
+        function removeItem(index) {
+            total -= cart[index].price;  
+            cart.splice(index, 1);      
+            updateCart();
+        }
+
+
+        function updateCart() {
+            const cartList = document.getElementById("cartItems");
+            cartList.innerHTML = "";
+
+
+            cart.forEach((item, index) => {
+                const li = document.createElement("li");
+                li.innerHTML = `
+                    ${item.name} - ₱${item.price}
+                    <button onclick="removeItem(${index})" style="margin-left:10px;">Remove</button>
+                `;
+                cartList.appendChild(li);
+            });
+
+
+            document.getElementById("total").textContent = total;
+        }
+
+
+        function openCheckout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+
+            document.getElementById("checkoutModal").style.display = "flex";
+
+
+            const summary = document.getElementById("orderSummary");
+            summary.innerHTML = "";
+
+
+            cart.forEach(item => {
+                const li = document.createElement("li");
+                li.textContent = `${item.name} - ₱${item.price}`;
+                summary.appendChild(li);
+            });
+
+
+            document.getElementById("checkoutTotal").textContent = total;
+        }
+
+
+        function closeCheckout() {
+            document.getElementById("checkoutModal").style.display = "none";
+        }
+
+
+        function placeOrder() {
+            const name = document.getElementById("custName").value;
+            const email = document.getElementById("custEmail").value;
+
+
+            if (!name || !email) {
+                alert("Please enter your name and email.");
+                return;
+            }
+
+
+            alert("Thank you! Your order has been placed.");
+
+
+            cart = [];
+            total = 0;
+            updateCart();
+            closeCheckout();
+        }
+    </script>
+
+
+</body>
+</html>

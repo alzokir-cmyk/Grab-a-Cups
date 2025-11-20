@@ -1,0 +1,241 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fdf6f0;
+    color: #4b3832;
+    line-height: 1.6;
+}
+
+
+/* Header */
+header {
+    background-color: #6f4e37;
+    color: #fff;
+    padding: 20px 40px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+
+nav a {
+    color: #fff;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+
+nav a:hover {
+    color: #d6b285;
+}
+
+
+/* Section Styling */
+section {
+    padding: 60px 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    border-left: 5px solid #6f4e37;
+    padding-left: 10px;
+}
+
+
+section p {
+    font-size: 1.1rem;
+}
+
+
+/* Home Section */
+#home {
+    background: url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover no-repeat;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    padding: 100px 20px;
+}
+
+
+#home h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    border: none;
+    padding: 0;
+}
+
+
+#home p {
+    font-size: 1.5rem;
+}
+
+
+/* Menu Section */
+#menu {
+    background-color: #fffaf5;
+}
+
+
+.product {
+    display: inline-block;
+    width: 30%;
+    margin: 20px 1.5%;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+
+.product:hover {
+    transform: translateY(-5px);
+}
+
+
+.product img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+
+/* About Section */
+#about {
+    background-color: #f3e9e1;
+    border-left: 10px solid #d3b499;
+}
+
+
+/* Contact Section */
+#contact form {
+    margin-top: 20px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+
+#contact input,
+#contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    background-color: #fefefe;
+}
+
+
+#contact button {
+    background-color: #6f4e37;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 15px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+#contact button:hover {
+    background-color: #5a3e2e;
+}
+
+
+/* Footer */
+footer {
+    background-color: #3e2c23;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+
+#cart {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+        #cart ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .product {
+            margin-bottom: 20px;
+        }
+        .product button {
+            margin-top: 8px;
+            padding: 5px 10px;
+        }
+
+
+        /* CHECKOUT MODAL */
+        #checkoutModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .checkout-box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+        }
+
+
+        .checkout-box input {
+            width: 100%;
+            padding: 6px;
+            margin-bottom: 10px;
+        }
+
+
+        .checkout-box button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            background: #6d4c41;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        .checkout-box .cancel {
+            background: #999;
+        }
